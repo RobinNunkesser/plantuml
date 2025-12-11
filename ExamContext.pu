@@ -1,8 +1,9 @@
 @startuml
-left to right direction
+
 
 actor :AC01 Student: as AC01
 actor :AC02 Professor: as AC02
+
 
 package "User Interfaces" as PAC01 {
   package "Exam Generator" as PAC06 {
@@ -19,6 +20,10 @@ package "User Interfaces" as PAC01 {
   }
 }
 
+package "Infrastructure" as PAC03 {
+  component [INF01 PDF Generator] as INF01
+  component [INF02 External Exercises] as INF02
+}
 package "Core" as PAC02 {
   package "Domain" as PAC05 {
   component [DOM01 Domain] as DOM01
@@ -27,10 +32,9 @@ package "Core" as PAC02 {
   component [COR02 Apps Core] as COR02
 }
 
-package "Infrastructure" as PAC03 {
-  component [INF01 PDF Generator] as INF01
-  component [INF02 External Exercises] as INF02
-}
+
+
+
 
 interface "Ports" as INT01
 interface "Ports" as INT02
@@ -59,4 +63,6 @@ INT01 -- PAC01
 INT01 -- PAC02
 INT02 -- PAC02
 INT02 -- PAC03
+PAC06 -[hidden]-- INT01
+PAC02 -[hidden]-- INT02
 @enduml

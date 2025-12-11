@@ -1,0 +1,65 @@
+@startuml sysmaptd
+<style>
+    agent {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center
+    }
+    artifact {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center
+    }
+    package {        
+        Shadowing true
+        HorizontalAlignment center
+    }
+</style>
+
+'title Systematic Mapping Study – Prozess und Ergebnisse
+
+' Prozessschritte (oben)
+package "Steps" {
+agent "Definition of\nResearch Question" as Step1
+agent "Conduct\nSearch" as Step2
+agent "Screening\nof Papers" as Step3
+agent "Keywording\nusing Abstracts" as Step4
+agent "Data Extraction\nand Mapping Process" as Step5
+}
+
+' Ergebnisse (unten)
+package "Outcomes" {
+artifact "Review Scope" as Outcome1
+artifact "All Papers" as Outcome2
+artifact "Relevant Papers" as Outcome3
+artifact "Classification Scheme" as Outcome4
+artifact "Systematic Map" as Outcome5
+}
+
+' Layout
+Step1 -right-> Outcome1
+Step2 -right-> Outcome2
+Step3 -right-> Outcome3
+Step4 -right-> Outcome4
+Step5 -right-> Outcome5
+
+' Outcome1 -left-> Step1
+Outcome1 -left-> Step2
+Outcome2 -left-> Step3
+Outcome3 -left-> Step4
+Outcome4 -left-> Step5 
+' Outcome5 -left-> Step5 
+
+Step1 -[hidden]-> Step2
+Step2 -[hidden]-> Step3
+Step3 -[hidden]-> Step4
+Step4 -[hidden]-> Step5
+
+Outcome1 -[hidden]-> Outcome2
+Outcome2 -[hidden]-> Outcome3
+Outcome3 -[hidden]-> Outcome4
+Outcome4 -[hidden]-> Outcome5
+
+@enduml

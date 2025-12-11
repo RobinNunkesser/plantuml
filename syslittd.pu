@@ -1,0 +1,76 @@
+@startuml syslittd
+<style>
+    agent {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center
+    }
+    artifact {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center
+    }
+    package {        
+        Shadowing true
+        HorizontalAlignment center
+    }
+</style>
+
+'title Systematic Mapping Study – Prozess und Ergebnisse
+
+' Prozessschritte (oben)
+package "Steps" {
+agent "Definition of\nResearch Question" as Step1
+agent "Plan the review protocol" as Step2
+agent "Conduct Search" as Step3
+agent "Select Studies" as Step4
+agent "Data Extraction" as Step5
+agent "Data Synthesis" as Step6
+agent "Report the review" as Step7
+}
+
+' Ergebnisse (unten)
+package "Outcomes" {
+artifact "Review Scope" as Outcome1
+artifact "Review Protocol" as Outcome2
+artifact "All Papers" as Outcome3
+artifact "Relevant Papers" as Outcome4
+artifact "Data Extraction Forms" as Outcome5
+artifact "Synthesis" as Outcome6
+artifact "Report" as Outcome7
+}
+
+' Layout
+Step1 -right-> Outcome1
+Step2 -right-> Outcome2
+Step3 -right-> Outcome3
+Step4 -right-> Outcome4
+Step5 -right-> Outcome5
+Step6 -right-> Outcome6
+Step7 -right-> Outcome7
+
+' Outcome1 -left-> Step1
+Outcome1 -left-> Step2
+Outcome2 -left-> Step3
+Outcome3 -left-> Step4
+Outcome4 -left-> Step5
+Outcome5 -left-> Step6 
+Outcome6 -left-> Step7
+
+Step1 -[hidden]-> Step2
+Step2 -[hidden]-> Step3
+Step3 -[hidden]-> Step4
+Step4 -[hidden]-> Step5
+Step5 -[hidden]-> Step6
+Step6 -[hidden]-> Step7
+
+Outcome1 -[hidden]-> Outcome2
+Outcome2 -[hidden]-> Outcome3
+Outcome3 -[hidden]-> Outcome4
+Outcome4 -[hidden]-> Outcome5
+Outcome5 -[hidden]-> Outcome6
+Outcome6 -[hidden]-> Outcome7
+
+@enduml

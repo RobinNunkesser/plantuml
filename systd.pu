@@ -1,0 +1,191 @@
+@startuml systd
+<style>
+    agent {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center        
+    }
+    artifact {
+        Shadowing true
+        MinimumWidth 150
+        MaximumWidth 150
+        HorizontalAlignment center
+    }
+    package {        
+        Shadowing true
+        HorizontalAlignment center
+    }
+    legend {
+        Shadowing true
+        HorizontalAlignment left
+        BackgroundColor transparent
+    }
+    .SML {
+        BackgroundColor #FFDAB9
+        LineStyle 0
+        LineColor #FF8C00
+    }
+    .SM {
+        BackgroundColor #FFD1DC
+        LineStyle 1
+        LineColor #FF69B4        
+    }
+    .SL {
+        BackgroundColor #FFFACD
+        LineStyle 10
+        LineColor #FFD700
+    }
+    .ML {
+        BackgroundColor #FFAAAA
+        LineStyle 1       
+        LineColor red
+    }
+    .MA {
+        BackgroundColor #AAAAFF
+        LineStyle 2       
+        LineColor blue
+    }
+    .LI {
+        BackgroundColor #AAFFAA
+        LineStyle 3
+        LineColor green
+    }
+    .MB {
+        BackgroundColor #FFD580
+        LineStyle 4
+        LineColor #FF9900
+    }
+    .MC {
+        BackgroundColor #B0E0E6
+        LineStyle 5
+        LineColor #4682B4
+    }
+    .MD {
+        BackgroundColor #E6E6FA
+        LineStyle 6
+        LineColor #8A2BE2
+    }
+    .ME {
+        BackgroundColor #FFD1DC
+        LineStyle 7
+        LineColor #FF69B4        
+    }
+    .MF {
+        BackgroundColor #C1FFC1
+        LineStyle 8
+        LineColor #228B22
+    }
+    .MG {
+        BackgroundColor #E0FFFF
+        LineStyle 9
+        LineColor #20B2AA
+    }
+    .MH {
+        BackgroundColor #FFFACD
+        LineStyle 10
+        LineColor #FFD700
+    }
+    .MI {
+        BackgroundColor #D1C4E9
+        LineStyle 11
+        LineColor #7E57C2
+    }
+    .MJ {
+        BackgroundColor #B2DFDB
+        LineStyle 12
+        LineColor #009688
+    }
+    .MN {
+        BackgroundColor #FFDAB9
+        LineStyle 13
+        LineColor #FF8C00
+    }
+    .MO {
+        BackgroundColor #B0C4DE
+        LineStyle 14
+        LineColor #4169E1
+    }
+</style>
+hide stereotype
+'title Systematic Mapping Study – Prozess und Ergebnisse
+
+' Prozessschritte (oben)
+package "Steps" {
+agent "Definition of\nResearch Question" as Step1 <<SML>>
+' Add stereotype <<RQ>> for custom styling
+agent "Plan the review protocol" as Step2 <<SM>>
+agent "Conduct Search" as Step3 <<SL>>
+agent "Select Studies" as Step4 <<SML>>
+agent "Data Extraction" as Step5 <<SML>>
+agent "Data Synthesis" as Step6    <<SML>>
+agent "Report the review" as Step7 <<SML>>
+}
+
+' agent "ML" as ML <<ML>>
+' agent "MA" as MA <<MA>>
+' agent "LI" as LI <<LI>>
+' agent "MB" as MB <<MB>>
+' agent "MC" as MC <<MC>>
+' agent "MD" as MD <<MD>>
+' agent "ME" as ME <<ME>>
+' agent "MF" as MF <<MF>>
+' agent "MG" as MG <<MG>>
+' agent "MH" as MH <<MH>>
+' agent "MI" as MI <<MI>>
+' agent "MJ" as MJ <<MJ>>
+' agent "MN" as MN <<MN>>
+' agent "MO" as MO <<MO>>
+
+
+' Ergebnisse (unten)
+package "Outcomes" {
+artifact "Review Scope" as Outcome1 <<SML>>
+artifact "Review Protocol" as Outcome2 <<SML>>
+artifact "All Papers" as Outcome3 <<SML>>
+artifact "Relevant Papers" as Outcome4 <<SML>>
+artifact "Data Extraction Forms" as Outcome5 <<SML>>
+artifact "Synthesis" as Outcome6 <<SML>>
+artifact "Report" as Outcome7 <<SML>>
+}
+
+' Layout
+Step1 -right-> Outcome1
+Step2 -right-> Outcome2
+Step3 -right-> Outcome3
+Step4 -right-> Outcome4
+Step5 -right-> Outcome5
+Step6 -right-> Outcome6
+Step7 -right-> Outcome7
+
+' Outcome1 -left-> Step1
+Outcome1 -left-> Step2
+Outcome2 -left-> Step3
+Outcome3 -left-> Step4
+Outcome4 -left-> Step5
+Outcome5 -left-> Step6 
+Outcome6 -left-> Step7
+
+Step1 -[hidden]-> Step2
+Step2 -[hidden]-> Step3
+Step3 -[hidden]-> Step4
+Step4 -[hidden]-> Step5
+Step5 -[hidden]-> Step6
+Step6 -[hidden]-> Step7
+
+Outcome1 -[hidden]-> Outcome2
+Outcome2 -[hidden]-> Outcome3
+Outcome3 -[hidden]-> Outcome4
+Outcome4 -[hidden]-> Outcome5
+Outcome5 -[hidden]-> Outcome6
+Outcome6 -[hidden]-> Outcome7
+
+legend right
+'   the <#FFFFFF,#FFFFFF> sets the background color of the legend to white
+    <#FFFFFF,#FFFFFF>|<#FFDAB9>| Common|
+    ' the space between the | and <#blue> is important to make the color column wider
+    |<#FFD1DC>     | Systematic Mapping Study|
+    |<#FFFACD>| Systematic Literature Review|
+endlegend
+
+@enduml
