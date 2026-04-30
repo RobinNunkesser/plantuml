@@ -1,0 +1,23 @@
+@startuml
+skinparam rectangle {
+  BackgroundColor #d6f5d6
+  BorderColor #2e8b57
+}
+rectangle "Very context-specific empirical studies\n(case studies, experiments, surveys)" as A
+
+skinparam rectangle {
+  BackgroundColor #fffacd
+  BorderColor #daa520
+}
+rectangle "Theories and patterns with defined scope\nbased on solid empirical results" as B
+
+skinparam rectangle {
+  BackgroundColor #f5d6d6
+  BorderColor #b22222
+}
+rectangle "General principles, laws, generic theories\n(Folklore)" as C
+
+A --> B
+B --> C
+
+@enduml

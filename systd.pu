@@ -21,105 +21,48 @@
         HorizontalAlignment left
         BackgroundColor transparent
     }
-    .SML {
-        BackgroundColor #FFDAB9
-        LineStyle 0
-        LineColor #FF8C00
-    }
     .SM {
-        BackgroundColor #FFD1DC
-        LineStyle 1
-        LineColor #FF69B4        
+        BackgroundColor #222222
+        LineStyle 0
+        LineColor #444444
+        FontColor #FFFFFF
     }
     .SL {
-        BackgroundColor #FFFACD
-        LineStyle 10
-        LineColor #FFD700
+        BackgroundColor #DDDDDD
+        LineStyle 0
+        LineColor #AAAAAA
+        FontColor #222222
     }
-    .ML {
-        BackgroundColor #FFAAAA
-        LineStyle 1       
-        LineColor red
-    }
-    .MA {
-        BackgroundColor #AAAAFF
-        LineStyle 2       
-        LineColor blue
-    }
-    .LI {
-        BackgroundColor #AAFFAA
-        LineStyle 3
-        LineColor green
-    }
-    .MB {
-        BackgroundColor #FFD580
-        LineStyle 4
-        LineColor #FF9900
-    }
-    .MC {
-        BackgroundColor #B0E0E6
-        LineStyle 5
-        LineColor #4682B4
-    }
-    .MD {
-        BackgroundColor #E6E6FA
-        LineStyle 6
-        LineColor #8A2BE2
-    }
-    .ME {
-        BackgroundColor #FFD1DC
-        LineStyle 7
-        LineColor #FF69B4        
-    }
-    .MF {
-        BackgroundColor #C1FFC1
-        LineStyle 8
-        LineColor #228B22
-    }
-    .MG {
-        BackgroundColor #E0FFFF
-        LineStyle 9
-        LineColor #20B2AA
-    }
-    .MH {
-        BackgroundColor #FFFACD
-        LineStyle 10
-        LineColor #FFD700
-    }
-    .MI {
-        BackgroundColor #D1C4E9
-        LineStyle 11
-        LineColor #7E57C2
-    }
-    .MJ {
-        BackgroundColor #B2DFDB
-        LineStyle 12
-        LineColor #009688
-    }
-    .MN {
-        BackgroundColor #FFDAB9
-        LineStyle 13
-        LineColor #FF8C00
-    }
-    .MO {
-        BackgroundColor #B0C4DE
-        LineStyle 14
-        LineColor #4169E1
-    }
+    .SML {
+        BackgroundColor #888888
+        LineStyle 0
+        LineColor #666666
+        FontColor #FFFFFF
+    }    
 </style>
 hide stereotype
 'title Systematic Mapping Study – Prozess und Ergebnisse
+
+legend top right
+'   the <#FFFFFF,#FFFFFF> sets the background color of the legend to white
+    <#FFFFFF,#FFFFFF>|<#DDDDDD>| Systematic Literature Review|
+    ' the space between the | and <#blue> is important to make the color column wider
+    |<#222222>     | Systematic Mapping Study|
+    |<#888888>| Common|
+endlegend
 
 ' Prozessschritte (oben)
 package "Steps" {
 agent "Definition of\nResearch Question" as Step1 <<SML>>
 ' Add stereotype <<RQ>> for custom styling
-agent "Plan the review protocol" as Step2 <<SM>>
-agent "Conduct Search" as Step3 <<SL>>
+agent "Plan the review protocol" as Step2 <<SL>>
+agent "Conduct Search" as Step3 <<SML>>
 agent "Select Studies" as Step4 <<SML>>
-agent "Data Extraction" as Step5 <<SML>>
-agent "Data Synthesis" as Step6    <<SML>>
-agent "Report the review" as Step7 <<SML>>
+agent "Keywording\nusing Abstracts" as Step5 <<SM>>
+agent "Data Extraction\nand Mapping Process" as Step6    <<SM>>
+agent "Data Extraction" as Step7 <<SL>>
+agent "Data Synthesis" as Step8    <<SL>>
+agent "Report the review" as Step9 <<SL>>
 }
 
 ' agent "ML" as ML <<ML>>
@@ -141,12 +84,14 @@ agent "Report the review" as Step7 <<SML>>
 ' Ergebnisse (unten)
 package "Outcomes" {
 artifact "Review Scope" as Outcome1 <<SML>>
-artifact "Review Protocol" as Outcome2 <<SML>>
+artifact "Review Protocol" as Outcome2 <<SL>>
 artifact "All Papers" as Outcome3 <<SML>>
 artifact "Relevant Papers" as Outcome4 <<SML>>
-artifact "Data Extraction Forms" as Outcome5 <<SML>>
-artifact "Synthesis" as Outcome6 <<SML>>
-artifact "Report" as Outcome7 <<SML>>
+artifact "Classification Scheme" as Outcome5 <<SM>>
+artifact "Systematic Map" as Outcome6 <<SM>>
+artifact "Data Extraction Forms" as Outcome7 <<SL>>
+artifact "Synthesis" as Outcome8 <<SL>>
+artifact "Report" as Outcome9 <<SL>>
 }
 
 ' Layout
@@ -157,6 +102,8 @@ Step4 -right-> Outcome4
 Step5 -right-> Outcome5
 Step6 -right-> Outcome6
 Step7 -right-> Outcome7
+Step8 -right-> Outcome8
+Step9 -right-> Outcome9
 
 ' Outcome1 -left-> Step1
 Outcome1 -left-> Step2
@@ -165,6 +112,8 @@ Outcome3 -left-> Step4
 Outcome4 -left-> Step5
 Outcome5 -left-> Step6 
 Outcome6 -left-> Step7
+Outcome7 -left-> Step8
+Outcome8 -left-> Step9
 
 Step1 -[hidden]-> Step2
 Step2 -[hidden]-> Step3
@@ -172,6 +121,8 @@ Step3 -[hidden]-> Step4
 Step4 -[hidden]-> Step5
 Step5 -[hidden]-> Step6
 Step6 -[hidden]-> Step7
+Step7 -[hidden]-> Step8
+Step8 -[hidden]-> Step9
 
 Outcome1 -[hidden]-> Outcome2
 Outcome2 -[hidden]-> Outcome3
@@ -179,13 +130,8 @@ Outcome3 -[hidden]-> Outcome4
 Outcome4 -[hidden]-> Outcome5
 Outcome5 -[hidden]-> Outcome6
 Outcome6 -[hidden]-> Outcome7
+Outcome7 -[hidden]-> Outcome8
+Outcome8 -[hidden]-> Outcome9
 
-legend right
-'   the <#FFFFFF,#FFFFFF> sets the background color of the legend to white
-    <#FFFFFF,#FFFFFF>|<#FFDAB9>| Common|
-    ' the space between the | and <#blue> is important to make the color column wider
-    |<#FFD1DC>     | Systematic Mapping Study|
-    |<#FFFACD>| Systematic Literature Review|
-endlegend
 
 @enduml
